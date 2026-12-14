@@ -79,6 +79,11 @@ namespace BetterSongList.HarmonyPatches {
 
 			var pack = PackPreselect.restoredPack;
 
+			// All and Favorites open the search view without selecting a pack, so without a level to select
+			// the pack detail view would be presented with no pack and fail to refresh
+			if(lastSelectedLevel == null && (restoreCategory == LevelCategory.All || restoreCategory == LevelCategory.Favorites))
+				restoreCategory = LevelCategory.CustomSongs;
+
 			if(restoreCategory == LevelCategory.All || restoreCategory == LevelCategory.Favorites || 
 				(pack == null && restoreCategory == LevelCategory.CustomSongs))
 				pack = SongCore.Loader.CustomLevelsPack;
